@@ -10,13 +10,8 @@
             --bg-card: #161922;
             --bg-card-hover: #1d212d;
             --accent: #f59e0b;
-            --accent-hover: #d97706;
             --green: #10b981;
-            --green-hover: #059669;
-            --blue: #3b82f6;
             --red: #ef4444;
-            --tg-blue: #24A1DE;
-            --tg-hover: #1d8bc0;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --border: #282d3a;
@@ -27,10 +22,6 @@
             padding: 0;
             box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
         }
 
         body {
@@ -165,6 +156,7 @@
             margin: 0 auto;
         }
 
+        /* Карточки проектов */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -192,12 +184,24 @@
             justify-content: space-between;
             align-items: flex-start;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
 
         .card h3 {
             font-size: 1.5rem;
             color: var(--text-main);
+        }
+
+        .version-pill {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--green);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
         }
 
         .status {
@@ -255,20 +259,17 @@
             font-weight: bold;
         }
 
+        /* Шкала прогресса */
         .progress-wrapper {
             margin-top: auto;
         }
 
-        .progress-stage {
+        .stage-label {
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--text-main);
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            padding: 6px 12px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            display: inline-block;
+            margin-bottom: 6px;
+            display: block;
         }
 
         .progress-info {
@@ -281,10 +282,6 @@
 
         .progress-info span:first-child {
             color: var(--text-muted);
-        }
-
-        .progress-info span:last-child {
-            color: var(--accent);
         }
 
         .progress-bar {
@@ -306,149 +303,29 @@
             background: linear-gradient(90deg, #059669, #10b981);
         }
 
-        /* Блок скачивания */
-        .download-box {
-            background: linear-gradient(145deg, #161922 0%, #1a2220 100%);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 14px;
-            padding: 35px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .download-info h3 {
-            font-size: 1.45rem;
-            margin-bottom: 8px;
-            color: var(--text-main);
-        }
-
-        .download-info p {
-            color: var(--text-muted);
-            font-size: 0.96rem;
-            max-width: 580px;
-        }
-
-        .btn-download {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background-color: var(--green);
-            color: #052e16;
-            font-weight: 700;
-            font-size: 1rem;
-            padding: 14px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .btn-download:hover {
-            background-color: var(--green-hover);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        /* Блок обратной связи (Telegram) */
-        .feedback-box {
-            background: linear-gradient(145deg, #161922 0%, #17202b 100%);
-            border: 1px solid rgba(36, 161, 222, 0.35);
-            border-radius: 14px;
-            padding: 35px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
-
-        .feedback-info h3 {
-            font-size: 1.35rem;
-            margin-bottom: 8px;
-            color: var(--text-main);
-        }
-
-        .feedback-info p {
-            color: var(--text-muted);
-            font-size: 0.96rem;
-            max-width: 580px;
-        }
-
-        .btn-tg {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--tg-blue);
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1rem;
-            padding: 14px 26px;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .btn-tg:hover {
-            background-color: var(--tg-hover);
-            transform: translateY(-2px);
-        }
-
-        /* История обновлений (Changelog / Timeline) */
-        .changelog-timeline {
+        /* История обновлений */
+        .changelog-list {
             max-width: 850px;
             margin: 0 auto;
-            position: relative;
-            padding-left: 28px;
-            border-left: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         .changelog-item {
-            position: relative;
             background-color: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 25px 28px;
-            margin-bottom: 24px;
-            transition: border-color 0.2s;
+            padding: 26px;
         }
 
-        .changelog-item:hover {
-            border-color: #3b4254;
-        }
-
-        .changelog-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .changelog-item::before {
-            content: "";
-            position: absolute;
-            left: -35px;
-            top: 28px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: var(--accent);
-            border: 3px solid var(--bg-dark);
-        }
-
-        .changelog-item.latest::before {
-            background-color: var(--green);
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        .changelog-item.latest {
+            border-color: rgba(16, 185, 129, 0.45);
         }
 
         .changelog-item.deprecated {
-            opacity: 0.72;
-            border-style: dashed;
-        }
-
-        .changelog-item.deprecated::before {
-            background-color: var(--red);
+            opacity: 0.65;
+            border-color: rgba(239, 68, 68, 0.3);
         }
 
         .changelog-header {
@@ -462,105 +339,139 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .version-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .version-title h3 {
+        .changelog-title {
             font-size: 1.25rem;
+            font-weight: 700;
             color: var(--text-main);
         }
 
-        .ver-badge {
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 3px 9px;
+        .badge-latest {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+            padding: 4px 10px;
             border-radius: 6px;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--green);
-        }
-
-        .ver-badge.beta {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--accent);
-        }
-
-        .ver-badge.archive {
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-        }
-
-        .ver-badge.unsupported {
-            background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-        }
-
-        .changelog-date {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .change-group {
-            margin-bottom: 12px;
-        }
-
-        .change-group:last-child {
-            margin-bottom: 0;
-        }
-
-        .change-label {
-            display: inline-block;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-            padding: 2px 8px;
-            border-radius: 4px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
-        .label-added {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--green);
-        }
-
-        .label-changed {
+        .badge-beta {
             background: rgba(245, 158, 11, 0.15);
             color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
         }
 
-        .label-fixed {
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
+        .badge-archived {
+            background: rgba(156, 163, 175, 0.15);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
         }
 
-        .label-warning {
+        .badge-unsupported {
             background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
+            color: var(--red);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
-        .changelog-list {
+        .changelog-sub {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 12px 0 6px;
+        }
+
+        .changelog-sub.bugs {
+            color: var(--red);
+        }
+
+        .changelog-ul {
             list-style: none;
-            padding-left: 4px;
+            padding-left: 5px;
         }
 
-        .changelog-list li {
-            font-size: 0.94rem;
+        .changelog-ul li {
+            font-size: 0.93rem;
             color: #d1d5db;
             margin-bottom: 5px;
-            padding-left: 16px;
+            padding-left: 15px;
             position: relative;
         }
 
-        .changelog-list li::before {
+        .changelog-ul li::before {
             content: "—";
             color: var(--text-muted);
             position: absolute;
             left: 0;
+        }
+
+        .bug-box {
+            margin-top: 14px;
+            padding: 12px 15px;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 8px;
+        }
+
+        /* Блок скачивания и обратной связи */
+        .action-box {
+            background: linear-gradient(145deg, #161922, #1b202c);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 35px 25px;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .action-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .action-box p {
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            font-size: 0.98rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.98rem;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-tg {
+            background-color: #24A1DE;
+            color: #fff;
+        }
+
+        .btn-tg:hover {
+            background-color: #1c88bd;
+            transform: translateY(-2px);
         }
 
         /* Лента новостей */
@@ -580,7 +491,7 @@
             font-weight: 700;
             color: var(--accent);
             background: rgba(245, 158, 11, 0.1);
-            padding: 7px 18px;
+            padding: 6px 18px;
             border-radius: 8px;
             margin-bottom: 10px;
         }
@@ -590,6 +501,7 @@
             font-size: 0.95rem;
         }
 
+        /* Инфо об авторе и издателе */
         .credits-bar {
             display: flex;
             justify-content: center;
@@ -599,7 +511,8 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 25px;
-            margin-top: 40px;
+            max-width: 850px;
+            margin: 40px auto 0;
         }
 
         .credit-item {
@@ -608,7 +521,7 @@
 
         .credit-item span {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--text-muted);
@@ -626,16 +539,12 @@
             text-align: center;
             color: var(--text-muted);
             font-size: 0.88rem;
-            margin-top: 30px;
+            margin-top: 40px;
         }
 
-        @media (max-width: 650px) {
+        @media (max-width: 600px) {
             .hero h1 { font-size: 2rem; }
             .nav-content { flex-direction: column; height: auto; padding: 15px 0; gap: 10px; }
-            .download-box, .feedback-box { flex-direction: column; align-items: flex-start; }
-            .btn-download, .btn-tg { width: 100%; justify-content: center; }
-            .changelog-timeline { padding-left: 20px; }
-            .changelog-item::before { left: -27px; }
         }
     </style>
 </head>
@@ -654,13 +563,13 @@
             <h1>Вместе с вами мы развиваемся быстрее!</h1>
             <p>
                 <strong>SprintLab Productions</strong> представляет два проекта, один из которых уже официальный — а именно <strong>EasyStreets</strong>.
-                Следите за актуальным прогрессом, историей обновлений и планами развития наших модов для Minecraft.
+                Следите за актуальным прогрессом, этапами создания контента и планами развития наших модов для Minecraft.
             </p>
             <div class="nav-pills">
                 <a href="#projects">Проекты и прогресс</a>
                 <a href="#changelog">История обновлений</a>
-                <a href="#download">Где скачать мод</a>
-                <a href="#news">Лента новостей</a>
+                <a href="#download">Скачать мод</a>
+                <a href="#feedback">Обратная связь</a>
             </div>
         </div>
     </section>
@@ -679,23 +588,25 @@
                             <h3>EasyStreets</h3>
                             <span class="status status-official">Официальный релиз</span>
                         </div>
+                        <div class="version-pill">Актуальная версия: v1.3-release</div>
                         <p class="card-desc">
-                            Декоративный мод для Minecraft 1.21.1 (NeoForge). Отлично подходит для оформления улиц, городов и различных построек.
+                            Декоративный мод для Minecraft (1.21.1 NeoForge). Отлично подходит для оформления улиц, городов, транспорта и интерьеров.
                         </p>
                         <ul class="features-list">
-                            <li><strong>Основной упор:</strong> декор для дорог и строительные элементы</li>
-                            <li><strong>Дополнительно:</strong> небольшая коллекция декора для домов</li>
-                            <li><strong>Актуальная версия:</strong> v3-beta (1.3-beta)</li>
+                            <li><strong>Основной упор:</strong> декор для дорог, транспорт и строительные элементы</li>
+                            <li><strong>Интерьер:</strong> комплект мебели и декора для домов</li>
+                            <li><strong>В планах:</strong> исправление багов дверей/батарей и контент v1.4</li>
                         </ul>
                     </div>
+
                     <div class="progress-wrapper">
-                        <div class="progress-stage">Текущий этап — Обновление v1.3 релиз</div>
+                        <span class="stage-label">Текущий этап — Обновление v1.4+fixedv3_version</span>
                         <div class="progress-info">
                             <span>Готовность обновления</span>
-                            <span style="color: var(--green);">51% (В ПРОЦЕССЕ)</span>
+                            <span style="color: var(--green);">8% (В ПРОЦЕССЕ)</span>
                         </div>
                         <div class="progress-bar">
-                            <div class="progress-fill green" style="width: 51%;"></div>
+                            <div class="progress-fill green" style="width: 8%;"></div>
                         </div>
                     </div>
                 </div>
@@ -715,146 +626,98 @@
                             <li><strong>Подробности:</strong> появятся в ленте новостей</li>
                         </ul>
                     </div>
+
                     <div class="progress-wrapper">
+                        <span class="stage-label">Общий прогресс разработки</span>
                         <div class="progress-info">
-                            <span>Прогресс разработки</span>
-                            <span>35%</span>
+                            <span>Готовность проекта</span>
+                            <span style="color: var(--accent);">39%</span>
                         </div>
                         <div class="progress-bar">
-                            <div class="progress-fill" style="width: 35%;"></div>
+                            <div class="progress-fill" style="width: 39%;"></div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- История обновлений (Changelog) -->
-            <div id="changelog" style="padding-top: 65px;">
-                <div class="section-header">
-                    <h2>История обновлений EasyStreets</h2>
-                    <p>Актуальные версии и хронология изменений модификации</p>
-                </div>
-
-                <div class="changelog-timeline">
-                    <!-- v3-beta -->
-                    <div class="changelog-item latest">
-                        <div class="changelog-header">
-                            <div class="version-title">
-                                <h3>v3-beta (1.3-beta)</h3>
-                                <span class="ver-badge">Актуальная версия</span>
-                            </div>
-                            <span class="changelog-date">22 декабря 2026</span>
-                        </div>
-
-                        <div class="change-group">
-                            <span class="change-label label-added">Добавлено</span>
-                            <ul class="changelog-list">
-                                <li>Зимние версии для <strong>69 блоков</strong> в отдельной вкладке (переделываются снежком)</li>
-                                <li>Люк с эффектом пара</li>
-                                <li>Столб высотой в 3 блока</li>
-                                <li>Таблички домов и улиц с жирным текстом (настройка по ПКМ)</li>
-                                <li>Новый уличный и строительный декор: бутылки, мусор, мешки, коробки, ящики, бочки, покрышка, поддон, мусорные контейнеры</li>
-                            </ul>
-                        </div>
-
-                        <div class="change-group">
-                            <span class="change-label label-changed">Изменено</span>
-                            <ul class="changelog-list">
-                                <li>У обычных и пешеходных светофоров теперь настраиваются длительность сигналов и сдвиг старта (по ПКМ)</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- v2 -->
-                    <div class="changelog-item">
-                        <div class="changelog-header">
-                            <div class="version-title">
-                                <h3>v2 (1.2)</h3>
-                                <span class="ver-badge archive">Обновление</span>
-                            </div>
-                            <span class="changelog-date">17–18 декабря 2026</span>
-                        </div>
-
-                        <div class="change-group">
-                            <span class="change-label label-added">Добавлено</span>
-                            <ul class="changelog-list">
-                                <li>Расширен базовый набор декоративных и строительных блоков для дорог</li>
-                            </ul>
-                        </div>
-
-                        <div class="change-group">
-                            <span class="change-label label-fixed">Исправлено</span>
-                            <ul class="changelog-list">
-                                <li>Исправлены обнаруженные баги и технические недочёты</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- v1 (Не поддерживается) -->
-                    <div class="changelog-item deprecated">
-                        <div class="changelog-header">
-                            <div class="version-title">
-                                <h3>v1 (1.0)</h3>
-                                <span class="ver-badge unsupported">Не поддерживается</span>
-                            </div>
-                            <span class="changelog-date">Исключена из поддержки</span>
-                        </div>
-
-                        <div class="change-group">
-                            <span class="change-label label-warning">Внимание</span>
-                            <ul class="changelog-list">
-                                <li>Версия <strong>v1</strong> полностью исключена и больше <strong>не поддерживается по техническим причинам</strong>. Используйте актуальные версии (v2 / v3-beta).</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+    <section id="changelog" class="section" style="padding-top: 10px;">
+        <div class="container">
+            <div class="section-header">
+                <h2>История обновлений EasyStreets</h2>
+                <p>Список выпущенных версий, нововведений и известных ошибок</p>
             </div>
 
-            <!-- Раздел: Где скачать наш проект (*мод) -->
-            <div id="download" style="padding-top: 65px;">
-                <div class="section-header" style="margin-bottom: 25px;">
-                    <h2>Где скачать наш проект (*мод)</h2>
-                    <p>Официальная страница публикации и загрузки актуальных версий</p>
-                </div>
-
-                <div class="download-box">
-                    <div class="download-info">
-                        <h3>EasyStreets (Simple Streets) — Minecraft 1.21.1</h3>
-                        <p>
-                            Скачать официальную версию мода для NeoForge можно на портале Minecraft Inside. Там же вы найдёте скриншоты и список изменений в обновлениях.
-                        </p>
+            <div class="changelog-list">
+                <!-- v1.3-release -->
+                <div class="changelog-item latest">
+                    <div class="changelog-header">
+                        <span class="changelog-title">Версия v1.3-release</span>
+                        <span class="badge-latest">Актуальная версия</span>
                     </div>
-                    <a href="https://minecraft-inside.ru/197935/" target="_blank" rel="noopener noreferrer" class="btn-download">
-                        Скачать на Minecraft Inside ↗
-                    </a>
+                    <div class="changelog-sub">Добавлено и изменено:</div>
+                    <ul class="changelog-ul">
+                        <li><strong>Мебель:</strong> добавлен небольшой комплект мебели для интерьеров (около 15 предметов).</li>
+                        <li><strong>Транспорт:</strong> добавлено 14 машин, включая полицию, такси и другие городские автомобили.</li>
+                        <li><strong>Исправления:</strong> устранено небольшое количество мелких багов.</li>
+                    </ul>
+                    <div class="bug-box">
+                        <div class="changelog-sub bugs" style="margin-top: 0;">Обнаруженные баги (в работе):</div>
+                        <ul class="changelog-ul">
+                            <li><strong>Балконная дверь и Подъездная дверь</strong> временно не работают и вызывают ошибки — стараемся исправить как можно скорее.</li>
+                            <li>Обнаружен баг с <strong>батареями</strong> (как советскими, так и современными).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- v3-beta -->
+                <div class="changelog-item">
+                    <div class="changelog-header">
+                        <span class="changelog-title">Версия v3-beta (1.3-beta)</span>
+                        <span class="badge-beta">Бета-версия</span>
+                    </div>
+                    <div class="changelog-sub">Что было добавлено:</div>
+                    <ul class="changelog-ul">
+                        <li>Зимние версии 69 блоков в отдельной вкладке (переделываются снежком).</li>
+                        <li>Люк с паром, столб на 3 блока, таблички домов и улиц с жирным текстом (ПКМ).</li>
+                        <li>Уличный декор: бутылки, мусор, мешки, коробки, ящики, бочки, покрышка, поддон, мусорные контейнеры.</li>
+                        <li>Настройка длительности цветов и сдвига старта у светофоров и пешеходных светофоров (ПКМ).</li>
+                    </ul>
+                </div>
+
+                <!-- v2 -->
+                <div class="changelog-item">
+                    <div class="changelog-header">
+                        <span class="changelog-title">Версия v2 (1.2)</span>
+                        <span class="badge-archived">Архивная</span>
+                    </div>
+                    <ul class="changelog-ul">
+                        <li>Добавлены новые базовые строительные и дорожные блоки.</li>
+                        <li>Исправлены ошибки первой версии.</li>
+                    </ul>
+                </div>
+
+                <!-- v1 -->
+                <div class="changelog-item deprecated">
+                    <div class="changelog-header">
+                        <span class="changelog-title">Версия v1 (1.0)</span>
+                        <span class="badge-unsupported">Не поддерживается по техническим причинам</span>
+                    </div>
+                    <ul class="changelog-ul">
+                        <li>Первый тестовый релиз мода. Поддержка прекращена по техническим причинам.</li>
+                    </ul>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Раздел: Предложения, ошибки и баги (Telegram) -->
-            <div id="feedback" class="feedback-box">
-                <div class="feedback-info">
-                    <h3>Нашли ошибку или есть крутая идея?</h3>
-                    <p>
-                        Если у вас есть предложения по новым блокам, вы заметили баг или ошибку в моде — пишите мне напрямую в личные сообщения в Telegram. Вместе сделаем проект лучше!
-                    </p>
-                </div>
-                <a href="https://t.me/SprintLabProduction" target="_blank" rel="noopener noreferrer" class="btn-tg">
-                    Написать в Telegram (@SprintLabProduction)
-                </a>
-            </div>
-
-            <div id="credits" class="credits-bar">
-                <div class="credit-item">
-                    <span>Издатель</span>
-                    <strong>SprintLab Productions</strong>
-                </div>
-                <div class="credit-item">
-                    <span>Автор проектов</span>
-                    <strong>SprintLegend</strong>
-                </div>
-                <div class="credit-item">
-                    <span>Платформа</span>
-                    <strong>Minecraft (NeoForge)</strong>
-                </div>
+    <section id="download" class="section" style="padding-top: 10px;">
+        <div class="container">
+            <div class="action-box">
+                <h3>Где скачать наш проект (*мод)</h3>
+                <p>Официальная страница публикации мода <strong>EasyStreets</strong> для Minecraft 1.21.1 (NeoForge) на портале Minecraft Inside.</p>
+                <a href="https://minecraft-inside.ru/197935/" target="_blank" class="btn btn-primary">Скачать EasyStreets на Minecraft Inside</a>
             </div>
         </div>
     </section>
@@ -865,10 +728,34 @@
                 <h2>Лента новостей</h2>
                 <p>Дневник разработки и анонсы от SprintLegend</p>
             </div>
-
             <div class="news-placeholder">
                 <div class="soon-badge">(скоро...)</div>
-                <p>Здесь будут публиковаться свежие новости о прогрессе разработки EasyStreets и второго проекта.</p>
+                <p>Здесь будут публиковаться свежие новости о прогрессе разработки v1.4+fixedv3_version и второго проекта.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="feedback" class="section" style="padding-top: 10px;">
+        <div class="container">
+            <div class="action-box">
+                <h3>Нашли баг или есть идея для мода?</h3>
+                <p>Если у вас есть предложения, вы заметили ошибки или столкнулись с багами — пишите мне напрямую в личные сообщения в Telegram.</p>
+                <a href="https://t.me/SprintLabProduction" target="_blank" class="btn btn-tg">Написать @SprintLabProduction в Telegram</a>
+            </div>
+
+            <div class="credits-bar">
+                <div class="credit-item">
+                    <span>Издатель</span>
+                    <strong>SprintLab Productions</strong>
+                </div>
+                <div class="credit-item">
+                    <span>Автор проектов</span>
+                    <strong>SprintLegend</strong>
+                </div>
+                <div class="credit-item">
+                    <span>Платформа</span>
+                    <strong>Minecraft</strong>
+                </div>
             </div>
         </div>
     </section>
